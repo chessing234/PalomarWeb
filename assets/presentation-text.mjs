@@ -26,7 +26,7 @@ export function presentationAbstract(entry) {
 // meant. A run with no closing backtick stays prose, backtick and all, rather
 // than swallowing the rest of the abstract, and a span never crosses a line
 // break, so an unpaired tick costs at most its own line.
-const CODE_SPAN = /`([^`\n]+)`/g;
+const CODE_SPAN = /`([^`\r\n\u2028\u2029]+)`/g;
 
 // Most submitters mark nothing, and write their mathematics into the sentence:
 // "a colour count mu ≥ 2; and a target order type theta = omega^alpha with
