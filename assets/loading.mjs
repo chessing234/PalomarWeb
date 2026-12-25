@@ -76,9 +76,10 @@ export async function loadSettledBounded(
       }
 
       try {
-        const loadPromise = Promise.resolve().then(
-          () => load(items[position], controller.signal),
-        );
+        const loadPromise = Promise.resolve().then(() => {
+          if (controller.signal.aborted) throw controller.signal.reason;
+          return load(items[position], controller.signal);
+        });
         results[position] = {
           status: "fulfilled",
           value: await beforeDeadline(loadPromise),
