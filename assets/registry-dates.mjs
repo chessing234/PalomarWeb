@@ -47,7 +47,7 @@ export function normalizeOrder(value) {
  * question.
  */
 export function registrationDay(value) {
-  if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}T/.test(value || "")) {
+  if (typeof value !== "string" || value[10] !== "T" || !parseDay(value.slice(0, 10))) {
     throw new Error("entry is missing a valid registration date");
   }
   return value.slice(0, 10);
@@ -56,7 +56,7 @@ export function registrationDay(value) {
 /** The day version 1 of this result was registered, from its identifier. */
 export function firstRegistrationDay(id) {
   const match = ID_DAY_RE.exec(String(id ?? ""));
-  if (!match) throw new Error("entry is missing a valid identifier");
+  if (!match || !parseDay(match[1])) throw new Error("entry is missing a valid identifier");
   return match[1];
 }
 
