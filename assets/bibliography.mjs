@@ -79,7 +79,7 @@ function referenceLink(identifier) {
   // explicit versions, because distinct paper versions need distinct targets.
   if (site.key === "arxiv") {
     const match = /^\/(?:abs|pdf|html)\/(.+?)(?:\.pdf)?\/?$/.exec(href.pathname);
-    if (match && ARXIV_IDENTIFIER_RE.test(`arXiv:${match[1]}`)) {
+    if (match && !href.hash && ARXIV_IDENTIFIER_RE.test(`arXiv:${match[1]}`)) {
       href = mathematicalSourceUrl(`arXiv:${match[1]}`).href;
       label = `arXiv:${match[1]}`;
     }
