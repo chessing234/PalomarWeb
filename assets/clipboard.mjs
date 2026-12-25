@@ -9,9 +9,9 @@ export function createClipboard({ document, navigator, window }) {
     input.readOnly = true;
     input.className = "clipboard-fallback";
     document.body.append(input);
-    input.select();
-    input.setSelectionRange(0, text.length);
     try {
+      input.select();
+      input.setSelectionRange(0, text.length);
       return document.execCommand("copy");
     } catch {
       return false;
